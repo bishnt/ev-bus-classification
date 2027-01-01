@@ -2,13 +2,13 @@ const T=window.THREE,$=s=>document.querySelector(s),secs=[...document.querySelec
 let R;try{R=new T.WebGLRenderer({canvas,antialias:true})}catch(e){canvas.remove()}
 if(R){
 T.ColorManagement.legacyMode=false;
-R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.08;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
+R.setPixelRatio(Math.min(devicePixelRatio,innerWidth<=800?1.5:2));R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.08;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
 const S=new T.Scene(),cam=new T.PerspectiveCamera(28,1,.1,300);S.background=new T.Color(0xffffff);
 // photo studio: strip softboxes make the reflections
 const env=new T.Scene();env.background=new T.Color(0x8d9297);
 [[0,9,0,14,1.4,7],[0,9,4,14,.5,8],[0,9,-4,14,.5,8],[0,4,11,18,1.5,3],[0,4,-11,18,1.5,3],[12,4,0,2,8,4],[-12,4,0,2,8,4],[8,3,9,.8,7,6],[-8,3,-9,.8,7,6],[8,3,-9,.8,7,6],[0,-5,0,50,50,.18]].forEach(([x,y,z,w,h,i])=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(i,i,i),side:2}));m.position.set(x,y,z);m.lookAt(0,0,0);env.add(m)});
 S.environment=new T.PMREMGenerator(R).fromScene(env,.01).texture;
-const sun=new T.DirectionalLight(0xfff4e6,1.3);sun.position.set(5,12,-6);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0004;sun.shadow.radius=5;Object.assign(sun.shadow.camera,{left:-9,right:9,top:9,bottom:-9});S.add(sun);
+const sun=new T.DirectionalLight(0xfff4e6,1.3);sun.position.set(5,12,-6);sun.castShadow=true;sun.shadow.mapSize.setScalar(innerWidth<=800?1024:2048);sun.shadow.bias=-.0004;sun.shadow.radius=5;Object.assign(sun.shadow.camera,{left:-9,right:9,top:9,bottom:-9});S.add(sun);
 const M=(color,o={})=>new T.MeshPhysicalMaterial({color,roughness:.4,...o}),gloss={roughness:.28,clearcoat:1,clearcoatRoughness:.03};
 const G='#46b035',green=M(G,gloss),white=M(0xf4f5f4,gloss),black=M(0x0b0d10,{roughness:.18,clearcoat:1}),matte=M(0x16181b,{roughness:.8}),rubber=M(0x0c0c0d,{roughness:.88}),
 glass=M(0x24363d,{metalness:.85,roughness:.02,transparent:true,opacity:.48,envMapIntensity:2}),alloy=M(0xd5d8dc,{metalness:1,roughness:.2}),blue=M(0x1b55ae,{roughness:.75}),yellow=M(0xf2b90c,{roughness:.35}),
@@ -125,7 +125,7 @@ document.fonts&&document.fonts.load('800 40px Mukta','साझा').then(()=>re
 // camera per step: azimuth, elevation, distance, target
 const K=[[2.42,.13,20,0,1.4,0],[PI,.04,23,0,1.5,0],[2.5,.38,30,0,1.9,0],[.5,.42,20,0,1.1,1.8],[.2,.8,17,0,1,3.2],[0,1.1,6,-3,2,3.6],[.5,.7,7,-3,2,3.6],[0,.72,17,0,.6,4.4],[.72,.13,20,0,1.4,0]];
 const ss=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)},mix=T.MathUtils.lerp,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let s=0,goal=0,az=0,el=0,W,H,drag,last=0;
+let s=0,goal=0,az=0,el=0,W,H,drag,last=0,vel=0,ax=0,ey=0;
 const tabs=[['EV',1],['Battery',3],['Cells',5],['Grade',7]].map(([t,i])=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>secs[i].scrollIntoView({behavior:still?'auto':'smooth',block:'start'});$('nav:not(.top)').append(b);return[b,i]});
 const tip=$('#tip');
 function scroll(){tip.style.display='none';const mid=innerHeight/2,c=secs.map(q=>{const r=q.getBoundingClientRect();return r.top+r.height/2});let i=0;while(i<c.length-2&&c[i+1]<mid)i++;goal=i+Math.min(1,Math.max(0,(mid-c[i])/(c[i+1]-c[i])));tabs.forEach(([b,j])=>b.setAttribute('aria-current',Math.abs(goal-j)<1))}
@@ -137,8 +137,11 @@ canvas.onpointerdown=e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.p
 canvas.onpointermove=e=>{if(drag){az-=(e.clientX-drag[0])*.006;el=Math.max(-.3,Math.min(.6,el+(e.clientY-drag[1])*.004));drag=[e.clientX,e.clientY]}else pick(e)};
 canvas.onpointerup=canvas.onpointercancel=()=>drag=null;
 const lo=new T.Color(0x30d158),hi=new T.Color(0xff9f0a),plain=new T.Color(0x2563a8),tone=new T.Color(),spot=new V(),seg=(p,a,b)=>ss((p-a)/(b-a));
+// compile every shader variant behind the loading screen, so nothing stutters mid-scroll
+const warm=on=>{shell.forEach(o=>[].concat(o.material).forEach(m=>{m.transparent=on||m.userData.op<.99;m.needsUpdate=true}));R.compile(S,cam)};warm(true);warm(false);
 R.setAnimationLoop(t=>{
- const dt=Math.min(.05,(t-last)/1000);last=t;s+=(goal-s)*(still?1:1-Math.exp(-8*dt));
+ const dt=Math.min(.05,(t-last)/1000);last=t;if(still)s=goal;else{vel+=(49*(goal-s)-14*vel)*dt;s=Math.max(0,Math.min(8,s+vel*dt))}
+ const ease=1-Math.exp(-14*dt);ax+=(az-ax)*ease;ey+=(el-ey)*ease;
  const back=1-ss(s-7),apart=ss(s-1)*back,out=ss(s-2)*back,split=ss(s-3)*back,focus=ss(s-4)*back,p=ss((s-6.3)/.7),sort=p*back;
  bus.children.forEach((g,i)=>{g.position.fromArray(g.userData.d).multiplyScalar(apart);mirror.children[i].position.copy(g.position)});
  for(const o of shell){let a;for(const m of[].concat(o.material)){a=m.userData.op*(1-out*.93);const tr=a<.99;if(m.transparent!=tr){m.transparent=tr;m.needsUpdate=true}m.opacity=a;m.depthWrite=a>.5}o.castShadow=a>.5}
@@ -154,8 +157,9 @@ R.setAnimationLoop(t=>{
  cells.forEach((c,i)=>{const m=c.material;m.color.copy(plain).lerp(tone.copy(lo).lerp(hi,(readings[i]-3333)/5),Math.min(1,Math.max(0,(focus*38-i)/6)));m.emissive.set(0x0a84ff);m.emissiveIntensity=pulse*(still?.2:Math.max(0,Math.sin(t*.005-(i%8)*.7))*.4)});
  station(s);
  const i=Math.min(7,Math.floor(s)),f=ss(s-i),k=K[i].map((v,j)=>mix(v,K[i+1][j],f));
- const a=k[0]+az,e=Math.max(.03,Math.min(1.45,k[1]+el)),d=k[2]*Math.max(1,1.25/cam.aspect),tg=new V(k[3],k[4],k[5]);
+ const a=k[0]+ax,e=Math.max(.03,Math.min(1.45,k[1]+ey)),d=k[2]*Math.max(1,1.25/cam.aspect),tg=new V(k[3],k[4],k[5]);
  cam.position.set(Math.cos(e)*Math.sin(a),Math.sin(e),Math.cos(e)*Math.cos(a)).multiplyScalar(d).add(tg);cam.lookAt(tg);
  R.render(S,cam);
+ if(!window.ready3d){window.ready3d=true;dispatchEvent(new Event('ready3d'))}
 });
 }

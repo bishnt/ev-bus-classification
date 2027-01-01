@@ -8,3 +8,8 @@ const read=document.body.appendChild(Object.assign(document.createElement('outpu
 const show=e=>{const t=e.target.closest?.('[data-t]');if(t)read.textContent=t.dataset.t;read.classList.toggle('on',!!t)};
 ['pointerover','click','focusin'].forEach(n=>addEventListener(n,show));addEventListener('scroll',()=>read.classList.remove('on'),{passive:true});
 q('[data-f]').forEach(b=>b.onclick=()=>{const s=b.closest('section');q('[data-f]',s).forEach(x=>x.setAttribute('aria-pressed',x==b));q('[data-g]',s).forEach(g=>g.hidden=g.dataset.g!=b.dataset.f)});
+const loader=document.getElementById('loader'),ready=()=>setTimeout(()=>loader.classList.add('gone'),250);
+if(!document.getElementById('c')||window.ready3d)ready();else addEventListener('ready3d',ready,{once:true});
+addEventListener('pageshow',e=>{if(e.persisted)loader.classList.add('gone')});
+addEventListener('click',e=>{const a=e.target.closest?.('a[href]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey||a.target||!/^[\w-]+\.html$/.test(a.getAttribute('href')))return;e.preventDefault();loader.classList.remove('gone');setTimeout(()=>location.href=a.href,250)});
+const seen=new IntersectionObserver(a=>a.forEach(x=>x.target.classList.toggle('in',x.isIntersecting)),{threshold:.5});q('main section').forEach(s=>seen.observe(s));
