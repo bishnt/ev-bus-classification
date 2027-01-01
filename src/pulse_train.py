@@ -127,6 +127,12 @@ def write_report(results, curve):
         g = r["grades"]
         lines.append(f"| {n} | {r['cells']} ({g['A']}/{g['B']}/{g['C']}) | {r['mae']:.2f} "
                      f"| {r['baseline']:.2f} | {r['margin']:.2f} |")
+    lines += ["", "## Targets set before training", "",
+              "| Chemistry | MAE 3 points or less | At most half the guess-the-mean error |",
+              "|---|---|---|"]
+    for n, r in results.items():
+        lines.append(f"| {n} | {'met' if r['mae'] <= 3 else 'MISSED'} "
+                     f"| {'met' if r['mae'] <= r['baseline'] / 2 else 'MISSED'} |")
     lines += ["", "## Grades", "",
               "| Chemistry | Right grade | Graded too high | Sent to HOLD | Wrong, when not held "
               "| Found A | Found B | Found C | Saved model |", "|---|---|---|---|---|---|---|---|---|"]
@@ -138,6 +144,12 @@ def write_report(results, curve):
     lines += ["", "HOLD means the predicted SOH is within the 90% error figure of 80% or 60%.",
               "That figure comes from the same out-of-fold errors, so treat the HOLD columns",
               "as slightly optimistic.", "",
+              "## What this does and does not show", "",
+              "- LFP is Sajha's chemistry and the weakest result: most class B cells are",
+              "  missed or held. It is not good enough to grade LFP on its own.",
+              "- No LFP cell is below 60% SOH, so class C is untested for LFP.",
+              "- Only LMO_10Ah has any class C cells (7).",
+              "- NMC_21Ah has a single class B cell, so its high accuracy says little.", "",
               "## How many LFP cells to capacity-test", "",
               "Extra trees, 12 test cells, average of 20 random splits.", "",
               "| Training cells | SOH MAE |", "|---|---|"]
