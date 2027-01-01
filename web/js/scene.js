@@ -126,7 +126,7 @@ document.fonts&&document.fonts.load('800 40px Mukta','साझा').then(()=>re
 const K=[[2.42,.13,20,0,1.4,0],[PI,.04,23,0,1.5,0],[2.5,.38,30,0,1.9,0],[.5,.42,20,0,1.1,1.8],[.2,.8,17,0,1,3.2],[0,1.1,6,-3,2,3.6],[.5,.7,7,-3,2,3.6],[0,.72,17,0,.6,4.4],[.72,.13,20,0,1.4,0]];
 const ss=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)},mix=T.MathUtils.lerp,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let s=0,goal=0,az=0,el=0,W,H,drag,last=0;
-const tabs=[['EV',1],['Battery',3],['Cells',5],['Grade',7]].map(([t,i])=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>secs[i].scrollIntoView({behavior:still?'auto':'smooth',block:'center'});$('nav:not(.top)').append(b);return[b,i]});
+const tabs=[['EV',1],['Battery',3],['Cells',5],['Grade',7]].map(([t,i])=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>secs[i].scrollIntoView({behavior:still?'auto':'smooth',block:'start'});$('nav:not(.top)').append(b);return[b,i]});
 const tip=$('#tip');
 function scroll(){tip.style.display='none';const mid=innerHeight/2,c=secs.map(q=>{const r=q.getBoundingClientRect();return r.top+r.height/2});let i=0;while(i<c.length-2&&c[i+1]<mid)i++;goal=i+Math.min(1,Math.max(0,(mid-c[i])/(c[i+1]-c[i])));tabs.forEach(([b,j])=>b.setAttribute('aria-current',Math.abs(goal-j)<1))}
 function size(){W=innerWidth;H=canvas.clientHeight;R.setSize(W,H,false);cam.aspect=W/H;W>800||(H<520&&W>H)?cam.setViewOffset(W,H,-W*.18,0,W,H):cam.setViewOffset(W,H,0,H*.15,W,H);scroll()}
@@ -138,7 +138,7 @@ canvas.onpointermove=e=>{if(drag){az-=(e.clientX-drag[0])*.006;el=Math.max(-.3,M
 canvas.onpointerup=canvas.onpointercancel=()=>drag=null;
 const lo=new T.Color(0x30d158),hi=new T.Color(0xff9f0a),plain=new T.Color(0x2563a8),tone=new T.Color(),spot=new V(),seg=(p,a,b)=>ss((p-a)/(b-a));
 R.setAnimationLoop(t=>{
- const dt=Math.min(.05,(t-last)/1000);last=t;s+=(goal-s)*(still?1:1-Math.exp(-5*dt));
+ const dt=Math.min(.05,(t-last)/1000);last=t;s+=(goal-s)*(still?1:1-Math.exp(-8*dt));
  const back=1-ss(s-7),apart=ss(s-1)*back,out=ss(s-2)*back,split=ss(s-3)*back,focus=ss(s-4)*back,p=ss((s-6.3)/.7),sort=p*back;
  bus.children.forEach((g,i)=>{g.position.fromArray(g.userData.d).multiplyScalar(apart);mirror.children[i].position.copy(g.position)});
  for(const o of shell){let a;for(const m of[].concat(o.material)){a=m.userData.op*(1-out*.93);const tr=a<.99;if(m.transparent!=tr){m.transparent=tr;m.needsUpdate=true}m.opacity=a;m.depthWrite=a>.5}o.castShadow=a>.5}

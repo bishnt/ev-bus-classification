@@ -42,7 +42,7 @@ plus an optional `damage` column (yes/no).
 See [the model plan](docs/model_plan.md).
 
 ## Website
-`web/` holds the site: `index.html` (3D story), `data.html` (our data), `css/`, `js/`.
+`web/` holds the site: `index.html` (3D story), `about.html`, `method.html`, `data.html` (charts), `css/`, `js/`.
 
-    python web/build_data.py          # rebuild data.html after data changes
+    python web/build_data.py          # rebuild data, about and method pages
     python -m http.server -d web      # open http://localhost:8000

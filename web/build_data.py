@@ -1,22 +1,58 @@
-"""Rebuild data.html from ../data: python web/build_data.py"""
+"""Rebuild data.html, about.html and method.html: python web/build_data.py"""
 import csv, html
 from collections import Counter
 from pathlib import Path
 W=Path(__file__).parent; D=W.parent/'data'; e=lambda v:html.escape(str(v))
 rows=lambda n:list(csv.DictReader(open(D/n,encoding='utf-8-sig')))
-def table(head,body): return '<div class="scroll"><table><tr>'+''.join(f'<th>{e(h)}</th>' for h in head)+'</tr>'+''.join('<tr>'+''.join(f'<td>{e(c)}</td>' for c in r)+'</tr>' for r in body)+'</table></div>'
-imp=rows('nepal_ev_imports.csv'); cat=Counter()
-for r in imp: cat[r['category']]+=int(float(r['quantity']))
-years=sorted({r['fiscal_year_bs'] for r in imp})
-snap=rows('snapshots.csv'); keys=['snapshot_id','total_v','soc_pct','pack_max_cell_mv','pack_min_cell_mv','max_temp_c']
-sec=lambda t,p,x='':f'<section class="card"><h2>{t}</h2><p>{p}</p>{x}</section>'
-body=''.join([
-sec('EV imports into Nepal',f'{len(imp)} rows from customs records, fiscal years {years[0]} to {years[-1]} (BS). They count vehicles and say nothing about battery health.',table(['Category','Units'],[(k,f'{v:,}') for k,v in cat.most_common()]+[('Total',f'{sum(cat.values()):,}')])),
-sec('Battery management readings',f'{len(snap)} snapshots from one EV (a Sajha electric bus), with {len(rows("cell_voltages.csv"))} cell voltages and {len(rows("temperatures.csv"))} temperature readings, copied by hand from screenshots. Blank means not recorded.',table(['Snapshot','Pack V','Charge %','Max cell mV','Min cell mV','Max °C'],[[r[k] for k in keys] for r in snap])),
-sec('Operator form',f'{len(rows("sajha_form.csv"))} handwritten answers about the pack, including chemistry (LFP) and cell maker (EVE). The reported 98.8% health is unverified.'),
-sec('Public pulse-test data','PulseBat (MIT licence): retired cells with capacity-tested health and 5 s pulse responses. It trains our model and is downloaded by <code>src/fetch_data.py</code>. These are not cells from our EV.',table(['Chemistry','Cells','Our error (points)','Guessing the average'],[('LFP 35 Ah',56,2.89,4.04),('NMC 21 Ah',52,0.98,3.02),('NMC 2.1 Ah',67,1.43,6.13),('LMO 10 Ah',95,1.72,9.99)])),
-sec('What we do not have','No capacity tests of our EV modules, no aged packs, no vehicle IDs and no fault history. So we cannot yet state the health of any EV battery we have seen. A reference manual in the repo is for a different bus model and is not used.')])
-(W/'data.html').write_text(f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Our data | RE:VOLT</title><link rel="stylesheet" href="css/styles.css"><link rel="stylesheet" href="css/data.css"></head><body>
-<header><b>RE:VOLT</b><nav class="top"><a href="index.html">Story</a><a href="data.html" aria-current="page">Our data</a><a href="https://github.com/bishnt/ev-bus-classification">GitHub</a></nav></header>
-<div class="page"><h1>What data we have.</h1><p>Everything behind our EV battery work, and what is still missing.</p>{body}</div></body></html>
-''',encoding='utf-8')
+card=lambda t,x:f'<section class="card"><h2>{t}</h2>{x}</section>'
+def table(data):
+    return '<div class="scroll"><table><tr>'+''.join(f'<th>{e(k)}</th>' for k in data[0])+'</tr>'+''.join('<tr>'+''.join(f'<td>{e(v)}</td>' for v in r.values())+'</tr>' for r in data)+'</table></div>'
+def bars(items,top=None):
+    top=top or max(v for _,v in items) or 1
+    return ''.join(f'<div class="bar" tabindex="0" data-t="{e(k)}: {v:,}"><span>{e(k)}</span><i><u style="width:{v/top*100:.1f}%"></u></i><b>{v:,}</b></div>' for k,v in items)
+def page(name,title,lead,body):
+    nav=''.join(f'<a href="{h}"{" aria-current=page" if h==name else ""}>{t}</a>' for h,t in [('index.html','Story'),('about.html','Project'),('method.html','Method'),('data.html','Data')])
+    (W/name).write_text(f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>{title} | RE:VOLT</title><link rel="icon" href="logo.svg"><link rel="stylesheet" href="css/styles.css"><link rel="stylesheet" href="css/data.css"></head><body><header><a class="logo" href="index.html"><img src="logo.svg" alt="">RE<i>:</i>VOLT</a><nav class="top">{nav}</nav></header><div class="page"><h1>{title}</h1><p>{lead}</p>{body}<footer><a href="https://github.com/bishnt/ev-bus-classification">Code and data on GitHub</a></footer></div><script src="js/ui.js"></script></body></html>\n',encoding='utf-8')
+
+# data
+imp=rows('nepal_ev_imports.csv'); years=sorted({r['fiscal_year_bs'] for r in imp})
+cats=[k for k,_ in Counter(r['category'] for r in imp).most_common()]
+def by_year(c):
+    n=Counter()
+    for r in imp:
+        if c in('All',r['category']): n[r['fiscal_year_bs']]+=int(float(r['quantity']))
+    return [(y,n[y]) for y in years]
+total=Counter()
+for r in imp: total[r['category']]+=int(float(r['quantity']))
+chips=''.join(f'<button data-f="{e(c)}" aria-pressed="{str(c=="All").lower()}">{e(c)}</button>' for c in ['All']+cats)
+groups=''.join(f'<div data-g="{e(c)}"{"" if c=="All" else " hidden"}>{bars(by_year(c))}</div>' for c in ['All']+cats)
+snap=rows('snapshots.csv'); cells=rows('cell_voltages.csv'); temps=rows('temperatures.csv')
+mv=[int(r['voltage_mv']) for r in cells]; lo,hi=min(mv),max(mv)
+heat=''
+for s in sorted({r['snapshot_id'] for r in cells}):
+    heat+=f'<h3>{e(s)}</h3><div class="cells">'+''.join(f'<button style="--h:{140-110*(int(r["voltage_mv"])-lo)/max(1,hi-lo):.0f}" data-t="{e(s)}, cell {e(r["cell"])}: {e(r["voltage_mv"])} mV">{e(r["cell"])}</button>' for r in cells if r['snapshot_id']==s)+'</div>'
+spread=[(r['snapshot_id'],int(r['pack_max_cell_mv'])-int(r['pack_min_cell_mv'])) for r in snap]
+tm=[(f"{r['snapshot_id']} sensor {r['sensor']}",float(r['temp_c'])) for r in temps]
+res=[('LFP 35 Ah',56,48,8,0,2.89,4.04,84,66),('NMC 21 Ah',52,51,1,0,.98,3.02,96,0),('NMC 2.1 Ah',67,43,24,0,1.43,6.13,92,34),('LMO 10 Ah',95,65,23,7,1.72,9.99,92,0)]
+pulse=''.join(f'<h3>{n}, {c} cells</h3>'+bars([('Our error',m),('Guessing average',g)],10)+bars([('Grade A cells',a),('Grade B cells',b),('Grade C cells',x)],c)+f'<p>Right grade {ok}%. Sent to HOLD {h}%.</p>' for n,c,a,b,x,m,g,ok,h in res)
+page('data.html','Our data','Tap any bar or cell to read its value.',''.join([
+ card('EVs imported into Nepal',f'<p>{sum(total.values()):,} vehicles, fiscal years {years[0]} to {years[-1]} (BS). Customs counts say nothing about battery health.</p><div class="chips">{chips}</div>{groups}<h3>By vehicle type, all years</h3>{bars(total.most_common())}'),
+ card('Every cell voltage we have',f'<p>One 32-cell unit, {lo} to {hi} mV. Green is lowest, orange highest; the colours magnify small differences.</p>{heat}'),
+ card('Spread across the whole pack (mV)',bars(spread)+'<p>Our working limit is 30 mV, so S1 and S3 are HOLD.</p>'),
+ card('Temperatures (°C)',bars(tm)),
+ card('Pack snapshots, all readings','<p>Copied by hand from BMS screenshots. Blank means not recorded.</p>'+table(snap)),
+ card('Operator form',table(rows('sajha_form.csv'))+'<p>The reported 98.8% health is unverified.</p>'),
+ card('Public pulse-test data',"<p>PulseBat's retired cells, not our EV cells. Errors are in health percentage points.</p>"+pulse),
+ card('What is missing',f'<p>Capacity-tested modules from our EV: {len(rows("labels_template.csv"))}. We also lack aged packs, vehicle IDs and fault history. The reference manual in the repo is for a different bus and is not used.</p>')]))
+
+page('about.html','What we’re doing','Electric vehicle batteries will eventually retire from the road. We are working out how to tell which ones can be used again.',''.join([
+ card('Why it matters','<p>A battery too tired for a bus may still store solar power or back up a building. A damaged one should be recycled. Deciding needs measurement, not guesswork.</p>'),
+ card('Where we started','<p>One electric bus from Sajha Yatayat in Nepal, with an LFP battery of 161.1 kWh. Other vehicles and chemistries are not validated yet.</p>'),
+ card('Done so far','<ul><li>Read and transcribed three battery snapshots.</li><li>Cleaned Nepal’s EV import records.</li><li>Trained a health model on public pulse tests.</li><li>Wrote grading and safety rules.</li></ul>'),
+ card('Still to do','<ul><li>Pulse and capacity test aged modules from Sajha.</li><li>Get the datasheet, vehicle IDs and fault history.</li><li>Check our grade limits against research.</li></ul>')]))
+page('method.html','How we grade a battery','Five steps. Tap one to open it.',''.join(f'<details class="card"{" open" if i==1 else ""}><summary>{i}. {t}</summary><p>{x}</p></details>' for i,(t,x) in enumerate([
+ ('Read the cells','We record cell voltages, temperatures and alarms from the battery management system.'),
+ ('Pulse it','A 5 second current pulse makes the voltage respond. We have not yet pulsed our own EV modules.'),
+ ('Estimate health','A model trained on PulseBat estimates state of health (SOH): capacity left compared with new. On unseen LFP cells it is off by 2.89 points on average; we aimed for half the guessing error of 4.04 and missed.'),
+ ('Apply safety rules','Alarms, cell spread above 30 mV, no estimate, or health too close to 80% or 60% mean HOLD. Damage means C. These limits are assumptions, not safety standards.'),
+ ('Sort','A (80% or more) suits vehicles. B (60 to under 80%) suits storage. C (under 60% or damaged) goes to recycling. HOLD is inspected first.')],1)))
