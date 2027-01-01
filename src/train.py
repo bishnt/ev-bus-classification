@@ -3,6 +3,7 @@ Needs data/labels.csv (copy labels_template.csv). The snapshot data cannot train
 from pathlib import Path
 import sys
 import joblib
+import numpy as np
 import pandas as pd
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.metrics import mean_absolute_error
@@ -27,8 +28,10 @@ def main():
     pred = cross_val_predict(model, df[FEATURES], y, groups=df.pack_id, cv=GroupKFold(5))
     print(f"SOH MAE on unseen packs: {mean_absolute_error(y, pred):.2f} points")
     print(f"Baseline (predict mean): {(y - y.mean()).abs().mean():.2f} points")
+    margin = float(np.quantile(np.abs(y - pred), 0.9))
+    print(f"90% of errors within {margin:.2f} points: closer to a limit means HOLD")
     MODEL.parent.mkdir(exist_ok=True)
-    joblib.dump(model.fit(df[FEATURES], y), MODEL)
+    joblib.dump({"model": model.fit(df[FEATURES], y), "margin": margin}, MODEL)
     print(f"Saved model to {MODEL}")
 
 
