@@ -55,7 +55,7 @@ Targets, set before training:
 
 ## 6. Steps
 - [x] Rule-based grading and BMS snapshot analysis
-- [ ] Skill file for working on this repo
+- [x] Skill file for working on this repo
 - [ ] Download script for PulseBat
 - [ ] Training and evaluation, with results in `docs/results.md`
 - [ ] Error margin and HOLD logic
