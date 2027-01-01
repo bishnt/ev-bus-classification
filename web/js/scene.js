@@ -119,7 +119,7 @@ const scan=new T.Mesh(new T.BoxGeometry(.015,.5,1.34),new T.MeshBasicMaterial({c
 const st=$('#station'),li=[...st.querySelectorAll('li')],wv=$('#wave').getContext('2d'),vd=$('#verdict');
 const says=['Reading Unit 1: 32 cells, 3333 to 3338 mV.','Short current pulse; voltage response is recorded. Illustrative.','The model estimates health. No value is claimed for this module.','Pack spread 88 mV is above the 30 mV limit.','HOLD: inspect or capacity-test before any reuse.'];
 function station(s){const on=s>4.5&&s<7.5;st.classList.toggle('on',on);if(!on)return;const n=s<5.4?0:s<5.9?1:s<6.25?2:s<6.6?3:4;li.forEach((e,j)=>e.className=j<n?'done':j==n?'now':'');if(vd.textContent!=says[n])vd.textContent=says[n];
- const end=5*Math.min(1,Math.max(0,(s-5.3)/.6));wv.clearRect(0,0,300,80);wv.strokeStyle=wv.fillStyle='#0071e3';wv.lineWidth=2;wv.beginPath();
+ const end=5*Math.min(1,Math.max(0,(s-5.3)/.6));wv.clearRect(0,0,300,80);wv.strokeStyle=wv.fillStyle='#111';wv.lineWidth=2;wv.beginPath();
  const y=t=>t<1?58:t<3.5?30-14*(1-Math.exp(1-t)):58-12*Math.exp((3.5-t)*1.6);for(let t=0;t<=end;t+=.03)wv.lineTo(t*59+2,y(t));wv.stroke();for(let t=0;t<=end;t+=.25)wv.fillRect(t*59,y(t)-2,4,4)}
 document.fonts&&document.fonts.load('800 40px Mukta','साझा').then(()=>redraw.forEach(f=>f()));
 // camera per step: azimuth, elevation, distance, target
