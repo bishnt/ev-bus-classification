@@ -4,6 +4,11 @@ B_MIN_SOH = 60.0      # second life: stationary storage
 MAX_SPREAD_MV = 30    # larger cell spread needs inspection first
 
 
+def near_boundary(soh_pct, margin):
+    """True when the model's error margin reaches across a grade limit."""
+    return any(abs(soh_pct - limit) <= margin for limit in (A_MIN_SOH, B_MIN_SOH))
+
+
 def grade(soh_pct=None, damage=None, alarms=(), spread_mv=None, capacity_tested=False):
     """Return (grade, reasons). damage: True, False, or None when unknown."""
     if damage:
