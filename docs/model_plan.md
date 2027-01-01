@@ -10,14 +10,22 @@ Take a used battery module, measure it quickly, and decide where it goes.
 | C | SOH < 60%, or damaged | Recycling |
 | HOLD | Alarms, cell spread > 30 mV, no SOH, or SOH too close to a boundary | Inspect or capacity-test |
 
-The 80% retirement line is the project's rule. The 60% and 30 mV limits are
-working assumptions, not safety standards.
+The 80% retirement line is the project's rule. The 60% lower limit matches the
+repurposing threshold cited in the team's research draft (not yet checked
+against the original papers). The 30 mV limit is a working assumption. None of
+these is a safety standard.
+
+There are three pieces of work:
+1. **Grading model** (this repository): measure a module and grade it.
+2. **Supply data** (this repository): clean Nepal's EV import records, which show what may retire and when.
+3. **Proposal** (kept outside this public repository): check the BatteryLoop Nepal draft against the data and the model results.
 
 ## 2. What we have
 | Data | What it is | Can it train a model? |
 |---|---|---|
 | Sajha BMS snapshots (`data/*.csv`) | 3 readings of one 32-cell unit, healthy, no capacity test | No |
 | Sajha form | Pack facts; reported SOH 98.8% (method unknown) | No |
+| Customs EV imports, FY 2071/72-2082/83 | Units imported by HS code and year | No: it counts vehicles, with nothing about battery health |
 | [PulseBat](https://github.com/terencetaothucb/Pulse-Voltage-Response-Generation) (MIT licence) | Retired batteries with capacity-tested SOH and 5 s pulse responses. Processed files cover 270 cells (NMC, LMO, LFP) | **Yes** |
 
 ## 3. Approach
@@ -60,7 +68,9 @@ Targets, set before training:
 - [ ] Training and evaluation, with results in `docs/results.md`
 - [ ] Error margin and HOLD logic
 - [ ] Predict script for new pulse tests, with tests
+- [ ] Clean import data (`data/nepal_ev_imports.csv`)
 - [ ] README update
+- [ ] Proposal review and edits
 - [ ] Sajha pulse and capacity tests (needs Sajha)
 
 ## 7. Needed from Sajha
