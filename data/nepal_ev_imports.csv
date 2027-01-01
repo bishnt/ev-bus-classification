@@ -1,0 +1,131 @@
+fiscal_year_bs,category,hs_code,description,quantity
+2071/72,3 Wheelers,87032110,Three Wheeler vehicles (Auto Rickshaws Batery opreated on,529
+2071/72,Bus/Microbus,87029010,Trolley Bus,1
+2071/72,Goods Vehicles,87091100,"Electrical vehicles, not fitted with liftig or handling e",1
+2072/73,2 Wheelers,87119010,"Motorcycles and cycles, nes; side cars (operated by electric)",248
+2072/73,3 Wheelers,87039011,Electric operated three wheeler (Tempo or Rikshaw),102690
+2072/73,Goods Vehicles,87091100,"Electrical vehicles, not fitted with lifting or handling equipment",26
+2073/74,2 Wheelers,87119010,"Motorcycles and cycles, nes; side cars (operated by electric)",1212
+2073/74,3 Wheelers,87039011,Electric operated three wheeler (Tempo or Rikshaw),10114
+2073/74,4 Wheelers,87029091,"Jeep, Car, Van (operated by Electricity)",29
+2073/74,4 Wheelers,87038010,"Other vehicles, with only electric motor for propulsion",586
+2073/74,4 Wheelers,87038090,"Other vehicles, with only electric motor for propulsion",711
+2073/74,Goods Vehicles,87091100,"Electrical vehicles, not fitted with lifting or handling equipment",10
+2074/75,2 Wheelers,87116000,With electric motor for propulsion,347
+2074/75,2 Wheelers,87119010,"Motorcycles and cycles, nes; side cars (operated by electric)",657
+2074/75,3 Wheelers,87039011,Electric operated three wheeler (Tempo or Rikshaw),332
+2074/75,4 Wheelers,87038010,"Other vehicles, with only electric motor for propulsion",4989
+2074/75,4 Wheelers,87038090,"Other vehicles, with only electric motor for propulsion",250
+2074/75,Goods Vehicles,87091100,"Electrical vehicles, not fitted with lifting or handling equipment",10
+2075/76,2 Wheelers,87116000,With electric motor for propulsion,1887
+2075/76,2 Wheelers,87119010,"Electrically Operated Motorcycle, moped etc",160
+2075/76,4 Wheelers,87038010,"Other vehicles, with only electric motor for propulsion",2575
+2075/76,4 Wheelers,87038090,"Other vehicles, with only electric motor for propulsion",2170
+2075/76,Goods Vehicles,87091100,"Electrical vehicles, not fitted with lifting or handling equipment",14
+2076/77,2 Wheelers,87116000,With electric motor for propulsion upto 1500 watt,959
+2076/77,2 Wheelers,87116010,With electric motor for propulsion,3
+2076/77,2 Wheelers,87116090,With electric motor for propulsion,258
+2076/77,2 Wheelers,87119010,"Electrically Operated Motorcycle, moped etc",129
+2076/77,3 Wheelers,87038011,Electric three wheelers vehicles unassembled condition,125
+2076/77,3 Wheelers,87038019,Electric three wheelers vehicles,83
+2076/77,4 Wheelers,87038049,"Electric car, jeep & van > 100KW to <=150KW",1
+2076/77,4 Wheelers,87038090,"Other vehicles, with only electric motor for propulsion",574
+2076/77,Bus/Microbus,87024010,With only electric motor for propulsion (Buses),2
+2076/77,Bus/Microbus,87024020,With only electric motor for propulsion (Mini buses),3
+2076/77,Bus/Microbus,87024030,Microbuses (with a capacity 11-14 seats),1
+2076/77,Goods Vehicles,87091100,"Electrical vehicles, not fitted with lifting or handling equipment",203
+2077/78,2 Wheelers,87116010,With electric motor for propulsion,68
+2077/78,2 Wheelers,87116090,With electric motor for propulsion,1907
+2077/78,2 Wheelers,87119010,"Electrically Operated Motorcycle, moped etc",358
+2077/78,3 Wheelers,87038011,Electric three wheelers vehicles unassembled condition,2307
+2077/78,3 Wheelers,87038019,Electric three wheelers vehicles,1943
+2077/78,3 Wheelers,87049020,Three wheeler with only electric motors for propulsion,547
+2077/78,4 Wheelers,87038029,"Electric car, jeep & van upto 100KW",120
+2077/78,4 Wheelers,87038039,"Electric car, jeep & van > 50KW to <=100KW",25
+2077/78,4 Wheelers,87038049,"Electric car, jeep & van > 100KW to <=150KW",51
+2077/78,4 Wheelers,87038059,"Electric car, jeep & van > 150KW to <=200KW",53
+2077/78,4 Wheelers,87049030,Four wheelers with only electric motors for propulsion,12
+2077/78,Bus/Microbus,87024010,With only electric motor for propulsion (Buses),4
+2077/78,Bus/Microbus,87024020,With only electric motor for propulsion (Mini buses),5
+2077/78,Bus/Microbus,87024030,Microbuses (with a capacity 11-14 seats),17
+2077/78,Goods Vehicles,87091100,"Electrical vehicles, not fitted with lifting or handling equipment",1661
+2078/79,2 Wheelers,87116010,Cycle with electric motor for propulsion,1845
+2078/79,2 Wheelers,87116090,Others (except cycle) motorcycle & scooter with electric motor for propulsion,3225
+2078/79,2 Wheelers,87119010,"Electrically Operated Motorcycle, moped etc",385
+2078/79,3 Wheelers,87038011,Unassembled Electric three wheelers vehicles,917
+2078/79,3 Wheelers,87038019,Electric three wheelers vehicles,6405
+2078/79,3 Wheelers,87046020,Other electric three wheelers with only electric motor for propulsion,28
+2078/79,3 Wheelers,87049020,Three wheeler with only electric motors for propulsion,741
+2078/79,4 Wheelers,87038029,"Electric car, jeep & van upto 100KW",996
+2078/79,4 Wheelers,87038049,"Electric car, jeep & van > 100KW to <=150KW",13
+2078/79,4 Wheelers,87038059,"Electric car, jeep & van > 100KW to <=200KW",792
+2078/79,4 Wheelers,87038069,"Electric car, jeep & van > 200KW to <=300KW",4
+2078/79,4 Wheelers,87038079,"Electric car, jeep & van > 300KW",2
+2078/79,4 Wheelers,87049030,Four wheelers with only electric motors for propulsion,13
+2078/79,Bus/Microbus,87024010,With only electric motor for propulsion (Buses),7
+2078/79,Bus/Microbus,87024020,With only electric motor for propulsion (Mini buses),1
+2078/79,Bus/Microbus,87024030,Micro buses (11 to 14 seater) with only electric motor for propulsion,84
+2078/79,Goods Vehicles,87046090,Others electric 4 wheeler vehicle with only electric motor for propulsion,10
+2078/79,Goods Vehicles,87049040,Other motor vehicle for transport of goods with only electric motors for propulsion,5
+2078/79,Goods Vehicles,87091100,"Electrical vehicles, not fitted with lifting or handling equipment",1
+2079/80,2 Wheelers,87116010,Cycle with electric motor for propulsion,4029
+2079/80,2 Wheelers,87116090,Others (except cycle) motorcycle & scooter with electric motor for propulsion,7155
+2079/80,3 Wheelers,87038011,Unassembled Electric three wheelers vehicles,549
+2079/80,3 Wheelers,87038019,Electric three wheelers vehicles,6914
+2079/80,3 Wheelers,87046020,Other electric three wheelers with only electric motor for propulsion (Goods),277
+2079/80,4 Wheelers,87024049,"Jeep, car & van only electric motor for propulsion (10+ seater)",170
+2079/80,4 Wheelers,87038029,"Electric car, jeep & van upto 50KW",3759
+2079/80,4 Wheelers,87038059,"Electric car, jeep & van 51KW to <=100KW",272
+2079/80,4 Wheelers,87038069,"Electric car, jeep & van > 101KW to <=200KW",15
+2079/80,4 Wheelers,87038079,"Electric Car, Jeep, Van with motors pick power 201KW to 300 KW",4
+2079/80,Bus/Microbus,87024010,Buses with only electric motor for propulsion,37
+2079/80,Bus/Microbus,87024020,Mini buses (15 to 25 seater) With only electric motor for propulsion,3
+2079/80,Bus/Microbus,87024030,Micro buses (11 to 14 seater) with only electric motor for propulsion,241
+2079/80,Goods Vehicles,87046090,Others electric 4 wheeler vehicle with only electric motor for propulsion,12
+2080/81,2 Wheelers,87116010,Cycle with electric motor for propulsion,2147
+2080/81,2 Wheelers,87116090,Others (except cycle) motorcycle & scooter with electric motor for propulsion,7747
+2080/81,3 Wheelers,87038011,Unassembled Electric three wheelers vehicles,3114
+2080/81,3 Wheelers,87038019,Electric three wheelers vehicles,9057
+2080/81,3 Wheelers,87046020,Other electric three wheelers with only electric motor for propulsion (Goods),786
+2080/81,4 Wheelers,87024049,"Jeep, car & van only electric motor for propulsion (10+ seater)",446
+2080/81,4 Wheelers,87038029,"Electric car, jeep & van upto 50KW",4571
+2080/81,4 Wheelers,87038059,"Electric car, jeep & van 51KW to <=100KW",6885
+2080/81,4 Wheelers,87038069,"Electric car, jeep & van > 101KW to <=200KW",217
+2080/81,4 Wheelers,87038079,"Electric Car, Jeep, Van with motors pick power 201KW to 300 KW",27
+2080/81,4 Wheelers,87038089,"Electric Car, Jeep, Van with motors pick power exceeding 300KW",1
+2080/81,Bus/Microbus,87024010,Buses with only electric motor for propulsion,11
+2080/81,Bus/Microbus,87024020,Mini buses (15 to 25 seater) With only electric motor for propulsion,336
+2080/81,Bus/Microbus,87024030,Micro buses (11 to 14 seater) with only electric motor for propulsion,537
+2080/81,Goods Vehicles,87046090,Others electric 4 wheeler vehicle with only electric motor for propulsion,175
+2081/82,2 Wheelers,87116010,Cycle with electric motor for propulsion,2666
+2081/82,2 Wheelers,87116020,Motorcycle - electric Motor,1
+2081/82,2 Wheelers,87116032,Moped electric scooters without pedal,1
+2081/82,2 Wheelers,87116090,Others (except cycle) motorcycle & scooter with electric motor for propulsion,11318
+2081/82,3 Wheelers,87038011,Unassembled Electric three wheelers vehicles,6777
+2081/82,3 Wheelers,87038019,Electric three wheelers vehicles,9728
+2081/82,3 Wheelers,87046020,Electric three wheelers with only electric motor for propulsion (Goods),1614
+2081/82,4 Wheelers,87024049,"Jeep, car & van only electric motor for propulsion (10+ seater)",26
+2081/82,4 Wheelers,87038021,"Unassembled Electric car, jeep & van upto 50KW",9
+2081/82,4 Wheelers,87038029,"Electric car, jeep & van upto 50KW",4732
+2081/82,4 Wheelers,87038059,"Electric car, jeep & van 51KW to <=100KW",7431
+2081/82,4 Wheelers,87038069,"Electric car, jeep & van > 101KW to <=200KW",1362
+2081/82,4 Wheelers,87038079,"Electric Car, Jeep, Van with motors pick power 201KW to 300 KW",42
+2081/82,4 Wheelers,87038089,"Electric Car, Jeep, Van with motors pick power exceeding 300KW",2
+2081/82,Bus/Microbus,87024010,Buses with only electric motor for propulsion,16
+2081/82,Bus/Microbus,87024020,Mini buses (15 to 25 seater) With only electric motor for propulsion,1260
+2081/82,Bus/Microbus,87024030,Micro buses (11 to 14 seater) with only electric motor for propulsion,1830
+2081/82,Goods Vehicles,87046090,Others electric 4 wheeler vehicle with only electric motor for propulsion,681
+2082/83,2 Wheelers,87116010,Cycle with electric motor for propulsion,626
+2082/83,2 Wheelers,87116090,Others (except cycle) motorcycle & scooter with electric motor for propulsion,26009
+2082/83,3 Wheelers,87038011,Unassembled Electric three wheelers vehicles,10805
+2082/83,3 Wheelers,87038019,Electric three wheelers vehicles,9059
+2082/83,3 Wheelers,87046020,Electric three wheelers with only electric motor for propulsion,2432
+2082/83,4 Wheelers,87038029,"Electric car, jeep & van upto 50KW",3680
+2082/83,4 Wheelers,87038059,"Electric car, jeep & van 51KW to <=100KW",6357
+2082/83,4 Wheelers,87038069,"Electric car, jeep & van > 101KW to <=200KW",798
+2082/83,4 Wheelers,87038079,"Electric Car, Jeep, Van with motors pick power 201KW to 300 KW",10
+2082/83,Bus/Microbus,87024010,Passenger Motor Vehicle (with a capacity more than 25 seats),37
+2082/83,Bus/Microbus,87024020,Passenger Motor Vehicle (11 to 25 seats),1135
+2082/83,Bus/Microbus,87024030,Micro buses (11 to 14 seater) with only electric motor for propulsion,1236
+2082/83,Goods Vehicles,87046090,Others electric 4 wheeler vehicle with only electric motor for propulsion,4
+2082/83,Goods Vehicles,87091100,"Electrical vehicles, not fitted with lifting or handling equipment",19
