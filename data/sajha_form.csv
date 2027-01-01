@@ -1,0 +1,22 @@
+item,answer,note
+maker,EVE,handwritten
+chemistry,LFP,ticked
+rated_energy_kwh,161.1,
+cell_layout,not provided,left blank
+warranty_years,8,
+spec_sheet,not provided,only warranty length written
+service_entry_year,2021,first 3 buses started service in July 2022 per news reports; confirm
+daily_distance_km,150;160;175,read as averages; confirm whether three buses
+charge_cycles,1 per day,
+charge_window_soc_pct,20-97,
+energy_per_charge_kwh,not provided,left blank
+charging,fast,
+reported_soh_pct,98.8;98.8;98.8,source and method unknown
+cell_voltage_max_min,ticked available,
+battery_temperature,ticked available,
+internal_resistance,ticked available,note reads 'LFP online available'; may mean a datasheet value not a bus reading
+fault_history,not provided,marked X; does NOT mean no faults
+parts_replaced,not provided,marked X
+damage_history,not provided,marked X
+replacement_cost,not provided,marked X
+resale_price,not provided,marked X
