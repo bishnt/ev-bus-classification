@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RE:VOLT: a second life for EV batteries</title>
+<meta name="description" content="RE:VOLT grades used EV batteries for reuse or recycling.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Mukta:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head><body>
+<canvas id="c" aria-label="3D model of an electric vehicle (a bus) and its battery"></canvas>
+<header><b>RE:VOLT</b><nav class="top"><a href="index.html" aria-current="page">Story</a><a href="data.html">Our data</a><a href="https://github.com/bishnt/ev-bus-classification" target="_blank" rel="noopener">GitHub</a></nav></header>
+<main>
+<section><article><h1>After the last drive.</h1><p>Every EV will one day retire its battery. <b>RE:VOLT</b> is working out which can be reused and which should be recycled, starting with an electric bus.</p><small>Scroll to begin. Drag to turn the bus.</small></article></section>
+<section><article><h2>The first EV.</h2><em>161.1 kWh</em><p>A Sajha Yatayat electric bus is our first case. Lithium iron phosphate, EVE cells, one charge a day, as reported on Sajha’s form.</p></article></section>
+<section><article><h2>Opened up.</h2><p>Before anyone can give a pack a second life, it has to come out of the vehicle and be measured.</p></article></section>
+<section><article><h2>The battery.</h2><p>Most of the value is here, and most of the risk. High-voltage work is for trained staff only.</p><small>Position in the vehicle is illustrative.</small></article></section>
+<section><article><h2>Five units.</h2><em>160 cells</em><p>5 units of 32 in series, about 534 V.</p><small>Inferred from readings; Sajha needs to confirm.</small></article></section>
+<section><article><h2>Every cell, read.</h2><em>88 mV</em><p>That is the spread across the whole pack, above our 30 mV working limit. Unit 1 alone is tight, at <b>3333 to 3338 mV</b>. Tap a cell.</p><small>Colours exaggerate differences of only 5 mV.</small></article></section>
+<section><article><h2>Pulsed, then predicted.</h2><em>±2.89</em><p>Points of average error in state of health on unseen LFP cells, using 21 voltages from a 5-second pulse and the charge level. Guessing the average gives 4.04; we aimed to halve that and missed.</p><small>Trained on the public PulseBat cells, not on our EV packs. The waveform is illustrative.</small></article></section>
+<section><article><h2>Graded.</h2><p><b>A</b>, 80% health or more: vehicles.<br><b>B</b>, 60 to under 80%: storage.<br><b>C</b>, under 60% or damaged: recycling.<br><b>HOLD</b>: alarms, spread above 30 mV, no estimate, or health too close to 80% or 60%. Inspect first.</p><p>Today’s snapshot goes to <b>HOLD</b> because of the 88 mV spread.</p><small>These limits are working assumptions, not safety standards.</small><p hidden></p></article></section>
+<section><article><h2>What’s next.</h2><p>Pulse and capacity tests on aged modules from Sajha, with datasheet, vehicle IDs and fault history. Other EVs, pack designs and chemistries need their own tests before we grade them.</p><p><a href="data.html">See what data we have</a></p></article></section>
+</main>
+<nav></nav><div id="tip"></div><aside id="station" aria-label="Test station"><ol><li>Read cells</li><li>Pulse 5 s</li><li>Estimate health</li><li>Safety rules</li><li>Sort</li></ol><canvas id="wave" width="300" height="80" aria-label="Illustrative pulse voltage"></canvas><p id="verdict" aria-live="polite"></p></aside>
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+<script src="js/scene.js"></script>
+</body></html>

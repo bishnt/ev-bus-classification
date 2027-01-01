@@ -1,7 +1,7 @@
-# EV Bus Battery Classification (RE:VOLT)
+# EV Battery Classification (RE:VOLT)
 
-Grade used electric bus batteries for reuse or recycling, starting with LFP packs
-from Sajha Yatayat, Nepal.
+Grade used electric vehicle (EV) batteries for reuse or recycling. Our first case is
+an LFP pack from a Sajha Yatayat electric bus, Nepal. Other EVs are not yet validated.
 
 | Grade | Rule | Use |
 |---|---|---|
@@ -40,3 +40,9 @@ plus an optional `damage` column (yes/no).
 - Snapshots S1 and S3 show an 88 mV cell spread across the pack, so both are HOLD.
 
 See [the model plan](docs/model_plan.md).
+
+## Website
+`web/` holds the site: `index.html` (3D story), `data.html` (our data), `css/`, `js/`.
+
+    python web/build_data.py          # rebuild data.html after data changes
+    python -m http.server -d web      # open http://localhost:8000
