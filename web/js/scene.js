@@ -129,10 +129,10 @@ let s=0,goal=0,az=0,el=0,W,H,drag,last=0;
 const tabs=[['EV',1],['Battery',3],['Cells',5],['Grade',7]].map(([t,i])=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>secs[i].scrollIntoView({behavior:still?'auto':'smooth',block:'start'});$('nav:not(.top)').append(b);return[b,i]});
 const tip=$('#tip');
 function scroll(){tip.style.display='none';const mid=innerHeight/2,c=secs.map(q=>{const r=q.getBoundingClientRect();return r.top+r.height/2});let i=0;while(i<c.length-2&&c[i+1]<mid)i++;goal=i+Math.min(1,Math.max(0,(mid-c[i])/(c[i+1]-c[i])));tabs.forEach(([b,j])=>b.setAttribute('aria-current',Math.abs(goal-j)<1))}
-function size(){W=innerWidth;H=canvas.clientHeight;R.setSize(W,H,false);cam.aspect=W/H;W>800||(H<520&&W>H)?cam.setViewOffset(W,H,-W*.18,0,W,H):cam.setViewOffset(W,H,0,H*.15,W,H);scroll()}
+function size(){W=innerWidth;H=canvas.clientHeight;R.setSize(W,H,false);cam.aspect=W/H;W<=800&&innerHeight>W?cam.setViewOffset(W,H,0,0,W,H):cam.setViewOffset(W,H,-W*.18,0,W,H);scroll()}
 addEventListener('scroll',scroll,{passive:true});addEventListener('resize',size);size();
 const ray=new T.Raycaster();
-function pick(e){ray.setFromCamera({x:e.clientX/W*2-1,y:1-e.clientY/H*2},cam);const h=ray.intersectObjects(picks).find(h=>[].concat(h.object.material)[0].opacity>.3);tip.style.display=h?'block':'none';if(h){tip.textContent=h.object.userData.name;tip.style.left=Math.min(e.clientX+12,W-225)+'px';tip.style.top=e.clientY+14+'px'}}
+function pick(e){ray.setFromCamera({x:e.clientX/W*2-1,y:1-(e.clientY-canvas.offsetTop)/H*2},cam);const h=ray.intersectObjects(picks).find(h=>[].concat(h.object.material)[0].opacity>.3);tip.style.display=h?'block':'none';if(h){tip.textContent=h.object.userData.name;tip.style.left=Math.min(e.clientX+12,W-225)+'px';tip.style.top=e.clientY+14+'px'}}
 canvas.onpointerdown=e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId);pick(e)};
 canvas.onpointermove=e=>{if(drag){az-=(e.clientX-drag[0])*.006;el=Math.max(-.3,Math.min(.6,el+(e.clientY-drag[1])*.004));drag=[e.clientX,e.clientY]}else pick(e)};
 canvas.onpointerup=canvas.onpointercancel=()=>drag=null;
