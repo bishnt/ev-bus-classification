@@ -19,6 +19,10 @@ Read `docs/model_plan.md` first; it holds the goal and the step list.
 - `data/reference/` describes a different bus. Do not use it for Sajha packs.
 - PulseBat is downloaded to `data/external/` (not committed). Keep the commit pinned.
 - A transcribed or inferred value must be marked as such. Never fill gaps by guessing.
+- Import records count vehicles, not retired batteries. Never present them as
+  available supply, and never use them to train the grading model.
+- Rebuild `data/nepal_ev_imports.csv` with `python src/import_data.py Data.xlsx`;
+  do not edit it by hand.
 - This repository is public. Do not commit tokens, personal details, unpublished
   research or proposal documents.
 
@@ -31,4 +35,5 @@ Read `docs/model_plan.md` first; it holds the goal and the step list.
 - Make small commits, one change each, and push after each.
 - Run `pytest` before every commit.
 - Commands: `python src/analyze.py`, `python src/fetch_data.py`,
-  `python src/pulse_train.py`, `python src/pulse_predict.py file.csv`.
+  `python src/pulse_train.py`, `python src/pulse_predict.py file.csv`,
+  `python src/import_data.py Data.xlsx`.
