@@ -1,0 +1,149 @@
+"""Train and honestly evaluate SOH models on PulseBat pulse tests.
+
+One model per chemistry. Every split keeps all rows of a cell together, and the
+model type is chosen inside the training folds only (nested cross-validation).
+Writes docs/results.md and models/pulse_<name>.joblib.
+"""
+from collections import Counter
+from pathlib import Path
+
+import joblib
+import numpy as np
+import pandas as pd
+from sklearn.base import clone
+from sklearn.dummy import DummyRegressor
+from sklearn.ensemble import (ExtraTreesRegressor, GradientBoostingRegressor,
+                              RandomForestRegressor)
+from sklearn.linear_model import Ridge
+from sklearn.model_selection import GroupKFold, cross_val_predict
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+
+from classify import A_MIN_SOH, B_MIN_SOH
+from pulse_data import PULSE, load_all
+
+ROOT = Path(__file__).resolve().parents[1]
+MODEL_DIR = ROOT / "models"
+CANDIDATES = {
+    "ridge": make_pipeline(StandardScaler(), Ridge(alpha=0.1)),
+    "random_forest": RandomForestRegressor(n_estimators=200, random_state=0, n_jobs=-1),
+    "extra_trees": ExtraTreesRegressor(n_estimators=200, random_state=0, n_jobs=-1),
+    "gradient_boosting": GradientBoostingRegressor(random_state=0),
+}
+
+
+def features(df):
+    """SOC, the 21 voltages, and each voltage step from U1 (resistance-like)."""
+    steps = df[PULSE[1:]].sub(df["U1"], axis=0).add_suffix("_step")
+    return pd.concat([df[["SOC"]], df[PULSE], steps], axis=1)
+
+
+def letter(soh):
+    return np.where(soh >= A_MIN_SOH, "A", np.where(soh >= B_MIN_SOH, "B", "C"))
+
+
+def pick(x, y, groups):
+    """Name of the candidate with the lowest grouped CV error on this data."""
+    errors = {name: np.abs(y - cross_val_predict(
+        model, x, y, groups=groups, cv=GroupKFold(4))).mean()
+        for name, model in CANDIDATES.items()}
+    return min(errors, key=errors.get)
+
+
+def evaluate(df):
+    x, y, groups = features(df), df.soh_pct.to_numpy(), df.cell_id.to_numpy()
+    pred, base, chosen = np.zeros(len(df)), np.zeros(len(df)), Counter()
+    for train, test in GroupKFold(5).split(x, y, groups):
+        name = pick(x.iloc[train], y[train], groups[train])
+        chosen[name] += 1
+        model = clone(CANDIDATES[name]).fit(x.iloc[train], y[train])
+        pred[test] = model.predict(x.iloc[test])
+        base[test] = DummyRegressor().fit(x.iloc[train], y[train]).predict(x.iloc[test])
+    error = np.abs(y - pred)
+    margin = float(np.quantile(error, 0.9))
+    true, guess = letter(y), letter(pred)
+    sure = (np.abs(pred - A_MIN_SOH) > margin) & (np.abs(pred - B_MIN_SOH) > margin)
+    cells = pd.Series(letter(df.groupby("cell_id").soh_pct.first()))
+    return {
+        "cells": df.cell_id.nunique(),
+        "grades": {g: int((cells == g).sum()) for g in "ABC"},
+        "mae": error.mean(),
+        "baseline": np.abs(y - base).mean(),
+        "margin": margin,
+        "accuracy": (true == guess).mean(),
+        "too_high": (guess < true).mean(),  # "A" sorts before "B"
+        "hold": 1 - sure.mean(),
+        "auto_wrong": (true != guess)[sure].mean(),
+        "auto_too_high": (guess < true)[sure].mean(),
+        "recall": {g: (guess[true == g] == g).mean() if (true == g).any() else None
+                   for g in "ABC"},
+        "chosen": dict(chosen),
+    }
+
+
+def learning_curve(df, sizes=(10, 20, 30, 40), repeats=20):
+    """Test error against number of training cells (extra trees)."""
+    x, y, cells = features(df), df.soh_pct.to_numpy(), df.cell_id.to_numpy()
+    rng, names, rows = np.random.default_rng(0), np.unique(cells), []
+    for size in sizes:
+        errors = []
+        for _ in range(repeats):
+            order = rng.permutation(names)
+            train, test = np.isin(cells, order[:size]), np.isin(cells, order[-12:])
+            model = clone(CANDIDATES["extra_trees"]).fit(x[train], y[train])
+            errors.append(np.abs(y[test] - model.predict(x[test])).mean())
+        rows.append((size, np.mean(errors)))
+    return rows
+
+
+def main():
+    data, results = load_all(), {}
+    MODEL_DIR.mkdir(exist_ok=True)
+    for name, df in data.items():
+        results[name] = r = evaluate(df)
+        x, y = features(df), df.soh_pct
+        final = pick(x, y, df.cell_id)
+        joblib.dump({"model": clone(CANDIDATES[final]).fit(x, y), "margin": r["margin"],
+                     "low": df[PULSE].min(), "high": df[PULSE].max(),
+                     "soc": (int(df.SOC.min()), int(df.SOC.max()))},
+                    MODEL_DIR / f"pulse_{name}.joblib")
+        r["final"] = final
+        print(name, f"MAE {r['mae']:.2f} (baseline {r['baseline']:.2f})", final)
+    write_report(results, learning_curve(data["LFP_35Ah"]))
+
+
+def pct(value):
+    return "no cells" if value is None else f"{100 * value:.0f}%"
+
+
+def write_report(results, curve):
+    lines = ["# Results: SOH and grade from a pulse test (PulseBat)", "",
+             "Generated by `python src/pulse_train.py`. **These are not Sajha results.**", "",
+             "Scores are on cells the model never saw (5 outer folds grouped by cell).",
+             "SOH errors are in percentage points. One row is one pulse test at one SOC.", "",
+             "| Chemistry | Cells (A/B/C) | SOH MAE | Guess-the-mean MAE | 90% of errors within |",
+             "|---|---|---|---|---|"]
+    for n, r in results.items():
+        g = r["grades"]
+        lines.append(f"| {n} | {r['cells']} ({g['A']}/{g['B']}/{g['C']}) | {r['mae']:.2f} "
+                     f"| {r['baseline']:.2f} | {r['margin']:.2f} |")
+    lines += ["", "## Grades", "",
+              "| Chemistry | Right grade | Graded too high | Sent to HOLD | Wrong, when not held "
+              "| Found A | Found B | Found C | Saved model |", "|---|---|---|---|---|---|---|---|---|"]
+    for n, r in results.items():
+        rec = r["recall"]
+        lines.append(f"| {n} | {pct(r['accuracy'])} | {pct(r['too_high'])} | {pct(r['hold'])} "
+                     f"| {pct(r['auto_wrong'])} | {pct(rec['A'])} | {pct(rec['B'])} "
+                     f"| {pct(rec['C'])} | {r['final']} |")
+    lines += ["", "HOLD means the predicted SOH is within the 90% error figure of 80% or 60%.",
+              "That figure comes from the same out-of-fold errors, so treat the HOLD columns",
+              "as slightly optimistic.", "",
+              "## How many LFP cells to capacity-test", "",
+              "Extra trees, 12 test cells, average of 20 random splits.", "",
+              "| Training cells | SOH MAE |", "|---|---|"]
+    lines += [f"| {size} | {err:.2f} |" for size, err in curve]
+    (ROOT / "docs" / "results.md").write_text("\n".join(lines) + "\n")
+
+
+if __name__ == "__main__":
+    main()
