@@ -5,3 +5,7 @@ models/
 *.jpg
 *.jpeg
 *.png
+data/external/
+*.xlsx
+*.docx
+*.pdf
