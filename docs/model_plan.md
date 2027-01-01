@@ -62,15 +62,21 @@ Targets, set before training:
 - Report how many cells each grade has. With very few examples of a grade, say so.
 
 ## 6. Steps
+Done
 - [x] Rule-based grading and BMS snapshot analysis
 - [x] Skill file for working on this repo
 - [x] Download script for PulseBat
-- [ ] Training and evaluation, with results in `docs/results.md`
-- [ ] Error margin and HOLD logic
-- [ ] Predict script for new pulse tests, with tests
-- [ ] Clean import data (`data/nepal_ev_imports.csv`)
+- [x] Training and evaluation, with results in `docs/results.md`
+- [x] Error margin and HOLD logic for pulse tests
+- [x] Predict script for new pulse tests, with tests
+- [x] Clean import data (`data/nepal_ev_imports.csv`)
+- [x] Re-check: import file and results reproduce from the source files
+
+Next
+- [ ] Apply the error-margin HOLD in `src/predict.py` too (safety rule 3 is missing there)
+- [ ] Try to improve LFP grading, choosing models inside the training folds only
 - [ ] README update
-- [ ] Proposal review and edits
+- [ ] Proposal review and edits (kept outside this repository)
 - [ ] Sajha pulse and capacity tests (needs Sajha)
 
 ## 7. Needed from Sajha
