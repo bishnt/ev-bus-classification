@@ -10,7 +10,7 @@ def table(data):
 def bars(items,top=None):
     top=top or max(v for _,v in items) or 1
     return ''.join(f'<div class="bar" tabindex="0" data-t="{e(k)}: {v:,}"><span>{e(k)}</span><i><u style="width:{v/top*100:.1f}%"></u></i><b>{v:,}</b></div>' for k,v in items)
-LOADER='<div id="loader" role="status" aria-label="Loading"><img src="logo.svg" alt=""><div><i></i><i></i><i></i><i></i><i></i></div></div><noscript><style>#loader{display:none}</style></noscript><script>setTimeout(()=>document.getElementById("loader").classList.add("gone"),8000)</script>'
+LOADER='<div id="loader" role="status" aria-label="Loading"><img src="logo.svg" alt=""><b></b></div><noscript><style>#loader{display:none}</style></noscript><script>setTimeout(()=>document.getElementById("loader").classList.add("gone"),8000)</script>'
 def page(name,title,lead,body):
     nav=''.join(f'<a href="{h}"{" aria-current=page" if h==name else ""}>{t}</a>' for h,t in [('index.html','Home'),('about.html','Project'),('method.html','Method'),('data.html','Data')])
     go={'about.html':('method.html','How we grade'),'method.html':('data.html','See the data'),'data.html':('about.html','About the project')}[name]

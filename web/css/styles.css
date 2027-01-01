@@ -58,9 +58,12 @@ main h1{font-size:2rem;margin-bottom:8px}main h2{font-size:1.5rem;margin-bottom:
 main article{font-size:14px;padding-top:8px}main h1{font-size:1.6rem}main h2{font-size:1.25rem}main em{font-size:1.5rem}main small{font-size:12px}.grades li{font-size:12px;padding:4px 8px}}
 main a{color:#111;font-weight:600}
 #loader{position:fixed;inset:0;z-index:20;display:grid;place-content:center;justify-items:center;gap:18px;background:radial-gradient(circle,#fff 35%,#e6e6e6);transition:opacity .35s,visibility .35s}#loader.gone{opacity:0;visibility:hidden}
-#loader img{width:56px;height:56px}#loader div{display:flex;gap:5px}#loader i{width:9px;height:20px;border-radius:3px;background:#111;animation:charge 1s ease-in-out infinite}#loader i:nth-child(2){animation-delay:.1s}#loader i:nth-child(3){animation-delay:.2s}#loader i:nth-child(4){animation-delay:.3s}#loader i:nth-child(5){animation-delay:.4s}@keyframes charge{0%,70%,100%{opacity:.15}35%{opacity:1}}
+#loader{background:#fff;gap:28px}#loader.gone{transition-delay:.25s}#loader img{width:52px;height:52px}
+#loader b{position:relative;width:180px;height:4px;border-radius:4px;background:#e5e5e5;overflow:hidden}#loader b::before,#loader b::after{content:"";position:absolute;inset:0;background:#111;border-radius:4px;transform:scaleX(0);transform-origin:left}
+#loader b::after{animation:load 5s cubic-bezier(.1,.7,.2,1) forwards}#loader.out b::after{display:none}#loader.gone b::before{transform:scaleX(1);transition:transform .25s ease-out}@keyframes load{to{transform:scaleX(.9)}}
 body::before,body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:2}
 body::before{background:radial-gradient(#0000002b 1px,transparent 1.5px) 0 0/18px 18px;-webkit-mask-image:radial-gradient(ellipse at 50% 45%,transparent 25%,#000 90%);mask-image:radial-gradient(ellipse at 50% 45%,transparent 25%,#000 90%)}
 body::after{background:radial-gradient(ellipse at center,transparent 50%,#0000001c),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.07'/%3E%3C/svg%3E")}
 .js.story main article{transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.2,1)}.js.story main section:not(.in) article{opacity:0;transform:translateY(16px)}
 @media(max-width:800px){header,nav,#station{backdrop-filter:none;-webkit-backdrop-filter:none}header{background:#fffffff2}}
+.logo img:first-child{width:22px;height:22px}.logo img.wm{height:13px}@media(max-width:800px){.logo img:first-child{width:22px;height:22px}.logo img.wm{height:11px}}
